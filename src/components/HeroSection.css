@@ -1,10 +1,26 @@
 .hero-wrapper {
   position: relative;
-  overflow: hidden;
   width: 100%;
 }
 
+.hero-iris-outro {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+.hero-iris-outro-inner {
+  max-width: 540px;
+}
+
+.hero-iris-description {
+  color: rgba(255, 255, 255, 0.92);
+}
+
 .hero-section {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
+import PobaShade from './components/PobaShade'
 import StatementSection from './components/StatementSection'
 import VenturesSection from './components/VenturesSection'
 import ArtistSection from './components/ArtistSection'
@@ -76,9 +77,19 @@ function App() {
   const isArtistPage = currentHash === '#artist';
   const isContactPage = currentHash === '#contact';
 
+  const isHomePage = !isFounderPage && !isArtistPage && !isContactPage;
+
   return (
     <>
-      <Navbar />
+      {isHomePage ? (
+        <div style={{ position: 'relative', overflow: 'hidden' }}>
+          <PobaShade colors={['#FF0000', '#FFFFFF', '#FFFFFF', '#FFFFFF']} />
+          <Navbar />
+          <HeroSection />
+        </div>
+      ) : (
+        <Navbar />
+      )}
       <React.Suspense fallback={<PageLoader />}>
         {isFounderPage ? (
           <FounderPage />
@@ -88,7 +99,6 @@ function App() {
           <ContactPage />
         ) : (
           <>
-            <HeroSection />
             <StatementSection />
             <VenturesSection />
             <ArtistSection />
